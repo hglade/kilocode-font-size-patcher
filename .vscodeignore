@@ -1,0 +1,8 @@
+# Exclude everything by default and include only runtime artifacts
+**
+
+!out/**
+!images/icon.png
+!package.json
+!README.md
+!LICENSE*

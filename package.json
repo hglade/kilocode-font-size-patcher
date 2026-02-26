@@ -1,0 +1,74 @@
+{
+	"name": "kilocode-font-size-patcher",
+	"displayName": "KiloCode Font Size Patcher",
+	"description": "Customize the KiloCode chat panel font size. Automatically patches at VS Code startup and when new versions are detected.",
+	"version": "0.1.0",
+	"publisher": "hglade",
+	"icon": "images/icon.png",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/hglade/kilocode-font-size-patcher.git"
+	},
+	"bugs": {
+		"url": "https://github.com/hglade/kilocode-font-size-patcher/issues"
+	},
+	"homepage": "https://github.com/hglade/kilocode-font-size-patcher",
+	"license": "MIT",
+	"author": {
+		"name": "hglade"
+	},
+	"keywords": [
+		"kilocode",
+		"font-size",
+		"css",
+		"patch",
+		"vscode"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "kilocodeCssPatcher.patchNow",
+				"title": "KiloCode Font Size Patcher: Patch Now"
+			}
+		],
+		"configuration": {
+			"title": "KiloCode Font Size Patcher",
+			"properties": {
+				"kilocodeCssPatcher.fontSizePx": {
+					"type": "integer",
+					"default": 15,
+					"minimum": 1,
+					"maximum": 72,
+					"scope": "window",
+					"markdownDescription": "Size of `--vscode-font-size` (in px) appended to the CSS of `kilocode.kilo-code`."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"compile": "tsc -p ./",
+		"watch": "tsc -p ./ -w",
+		"vscode:prepublish": "npm run compile",
+		"package": "npx @vscode/vsce package --allow-missing-repository",
+		"publish": "npx @vscode/vsce publish"
+	},
+	"devDependencies": {
+		"@types/node": "^18.0.0",
+		"@types/vscode": "^1.75.0",
+		"@vscode/vsce": "^3.7.1",
+		"typescript": "^5.0.0"
+	},
+	"sponsor": {
+		"url": "https://hglade.github.io/support/"
+	}
+}
